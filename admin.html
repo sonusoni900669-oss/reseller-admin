@@ -3,74 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Admin Panel - IKCHAT</title>
+    <title>Admin Panel - AT-Live</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        html, body { 
-            overflow-x: hidden; 
-            touch-action: pan-y; 
-            background: #f4f7f6;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
+        html, body { overflow-x: hidden; touch-action: pan-y; background: #f4f7f6; user-select: none; -webkit-user-select: none; }
         body { font-family: 'Poppins', sans-serif; padding: 20px; color: #333; margin: 0; }
-
-        .admin-box { 
-            max-width: 500px; 
-            background: white; 
-            margin: auto; 
-            padding: 25px; 
-            border-radius: 15px; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
-        }
-
+        .admin-box { max-width: 500px; background: white; margin: auto; padding: 25px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
         h2 { text-align: center; color: #007bff; margin-bottom: 20px; }
         .form-group { margin-bottom: 15px; }
         label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
         input { width: 100%; padding: 10px; border: 1.5px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; outline: none; }
         input:focus { border-color: #007bff; }
         
-        .btn-upload { 
-            width: 100%; padding: 12px; background: #007bff; color: white; 
-            border: none; border-radius: 8px; font-weight: 600; cursor: pointer; 
-            margin-top: 10px; transition: 0.3s; 
-        }
+        .btn-upload { width: 100%; padding: 12px; background: #007bff; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: 0.3s; }
+        .btn-upload.edit-mode { background: #ff9500; }
         .btn-upload:disabled { background: #ccc; cursor: not-allowed; }
 
         .manage-section { margin-top: 30px; border-top: 2px solid #eee; padding-top: 20px; }
-        .reseller-item { 
-            display: flex; align-items: center; justify-content: space-between; 
-            padding: 12px; background: #fff; margin-bottom: 10px; 
-            border-radius: 10px; border: 1px solid #eee;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-        }
-        .reseller-info { font-size: 0.85rem; line-height: 1.4; }
+        .reseller-item { display: flex; align-items: center; justify-content: space-between; padding: 12px; background: #fff; margin-bottom: 10px; border-radius: 10px; border: 1px solid #eee; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .reseller-info { font-size: 0.85rem; line-height: 1.4; flex-grow: 1; }
         .reseller-info strong { color: #007bff; font-size: 0.95rem; }
-        .btn-delete { 
-            background: #ff3b30; color: white; border: none; 
-            padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 0.8rem;
-            font-weight: 600; transition: 0.2s;
-        }
-        .btn-delete:active { transform: scale(0.9); opacity: 0.8; }
-
+        
+        .action-btns { display: flex; gap: 8px; }
+        .btn-delete { background: #ff3b30; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+        .btn-edit { background: #ff9500; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+        
         .success-msg { display: none; text-align: center; color: #28a745; font-weight: 600; margin-top: 15px; padding: 10px; background: #e9f7ef; border-radius: 8px; border: 1px solid #d4edda; }
+        .edit-label { font-size: 0.7rem; color: #ff9500; font-weight: bold; text-transform: uppercase; display: none; }
     </style>
 </head>
 <body>
 
 <div class="admin-box">
-    <h2>Reseller Admin (Firebase)</h2>
-    <div class="form-group"><label>Background Frame (Card Design)</label><input type="file" id="bgFrame" accept="image/*"></div>
+    <h2 id="formTitle">Reseller Admin</h2>
+    <div id="editNotice" class="edit-label">Editing Mode ON</div>
+    
+    <input type="hidden" id="editKey">
+
+    <div class="form-group"><label>Background Frame (Leave empty if no change)</label><input type="file" id="bgFrame" accept="image/*"></div>
     <div class="form-group"><label>Country Name (CAPITAL)</label><input type="text" id="country" placeholder="e.g. INDIA"></div>
-    <div class="form-group"><label>Upload Country Flag</label><input type="file" id="countryFlag" accept="image/*"></div>
+    <div class="form-group"><label>Country Flag (Leave empty if no change)</label><input type="file" id="countryFlag" accept="image/*"></div>
     <div class="form-group"><label>Reseller Name</label><input type="text" id="resellerName" placeholder="Enter name"></div>
     <div class="form-group"><label>Reseller UID</label><input type="text" id="uid" placeholder="Enter UID"></div>
     <div class="form-group"><label>WhatsApp Number</label><input type="text" id="number" placeholder="91XXXXXXXXXX"></div>
-    <div class="form-group"><label>Profile Image</label><input type="file" id="profile" accept="image/*"></div>
+    <div class="form-group"><label>Profile Image (Leave empty if no change)</label><input type="file" id="profile" accept="image/*"></div>
     
     <button class="btn-upload" id="uploadBtn" onclick="uploadData()">Upload to Live Server</button>
+    <button id="cancelBtn" style="display:none; width: 100%; margin-top: 10px; padding: 8px; background: #eee; border: none; border-radius: 8px; cursor: pointer;" onclick="cancelEdit()">Cancel Edit</button>
+    
     <div id="successMsg" class="success-msg">Uploading...</div>
 
     <div class="manage-section">
@@ -81,7 +62,7 @@
 
 <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getDatabase, ref, push, set, onValue, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    import { getDatabase, ref, push, set, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
     const firebaseConfig = {
         apiKey: "AIzaSyA1FOEihMnt67wQorh8ZfKlGffoEeC5IK8",
@@ -95,23 +76,39 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
+    let currentResellers = {};
 
-    // --- Delete Function Globally ---
+    // --- Delete Function ---
     window.deleteReseller = function(key) {
-        if(confirm("Confirm Delete? Ye reseller live app se turant hat jayega.")) {
-            const itemRef = ref(db, 'resellers/' + key);
-            remove(itemRef).then(() => {
-                console.log("Deleted successfully");
-            }).catch((error) => {
-                alert("Delete failed: " + error.message);
-            });
+        if(confirm("Confirm Delete?")) {
+            remove(ref(db, 'resellers/' + key));
         }
     };
 
+    // --- Edit Mode Activator ---
+    window.startEdit = function(key) {
+        const data = currentResellers[key];
+        document.getElementById('editKey').value = key;
+        document.getElementById('country').value = data.country;
+        document.getElementById('resellerName').value = data.name;
+        document.getElementById('uid').value = data.uid;
+        document.getElementById('number').value = data.whatsapp;
+        
+        // UI Changes
+        document.getElementById('formTitle').innerText = "Update Reseller";
+        document.getElementById('uploadBtn').innerText = "Save Changes";
+        document.getElementById('uploadBtn').classList.add('edit-mode');
+        document.getElementById('cancelBtn').style.display = "block";
+        document.getElementById('editNotice').style.display = "block";
+        window.scrollTo(0,0);
+    };
+
+    window.cancelEdit = () => { location.reload(); };
+
     // --- Realtime List Display ---
-    const resellersRef = ref(db, 'resellers');
-    onValue(resellersRef, (snapshot) => {
+    onValue(ref(db, 'resellers'), (snapshot) => {
         const data = snapshot.val();
+        currentResellers = data || {};
         const deleteList = document.getElementById('deleteList');
         if (data) {
             deleteList.innerHTML = Object.entries(data).map(([key, val]) => `
@@ -120,29 +117,33 @@
                         <strong>${val.name}</strong><br>
                         <span>${val.country} | UID: ${val.uid}</span>
                     </div>
-                    <button class="btn-delete" onclick="deleteReseller('${key}')">
-                        <i class="fas fa-trash"></i> Delete
-                    </button>
+                    <div class="action-btns">
+                        <button class="btn-edit" onclick="startEdit('${key}')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-delete" onclick="deleteReseller('${key}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
                 </div>
             `).join('');
         } else {
-            deleteList.innerHTML = "<p style='font-size:0.8rem; color:gray; text-align:center;'>No resellers found in database.</p>";
+            deleteList.innerHTML = "<p style='text-align:center;'>No database found.</p>";
         }
     });
 
-    // --- Helper: Convert Image to Base64 ---
     function toBase64(file) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             if (!file) { resolve(null); return; }
             const reader = new FileReader();
             reader.readAsDataURL(file);
             reader.onload = () => resolve(reader.result);
-            reader.onerror = error => reject(error);
         });
     }
 
-    // --- Upload Data Function ---
+    // --- Upload / Update Data ---
     window.uploadData = async function() {
+        const editKey = document.getElementById('editKey').value;
         const btn = document.getElementById('uploadBtn');
         const msg = document.getElementById('successMsg');
         
@@ -152,46 +153,46 @@
         const whatsapp = document.getElementById('number').value.trim();
 
         if(!country || !name || !uid || !whatsapp) {
-            alert("Bhai, saari details fill karna zaroori hai!");
-            return;
+            alert("Fields can't be empty!"); return;
         }
 
-        try {
-            btn.disabled = true;
-            msg.style.display = 'block';
-            msg.style.backgroundColor = '#e9f7ef';
-            msg.style.color = '#28a745';
-            msg.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing images...';
+        btn.disabled = true;
+        msg.style.display = 'block';
+        msg.innerHTML = 'Processing...';
 
-            const bg = await toBase64(document.getElementById('bgFrame').files[0]);
-            const dp = await toBase64(document.getElementById('profile').files[0]);
-            const flag = await toBase64(document.getElementById('countryFlag').files[0]);
+        const bg = await toBase64(document.getElementById('bgFrame').files[0]);
+        const dp = await toBase64(document.getElementById('profile').files[0]);
+        const flag = await toBase64(document.getElementById('countryFlag').files[0]);
 
-            msg.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Sending to Live Server...';
+        const dataPayload = {
+            country, name, uid, whatsapp
+        };
+        
+        // Sirf wahi image update karein jo select ki gayi ho
+        if(bg) dataPayload.bgFrame = bg;
+        if(dp) dataPayload.dp = dp;
+        if(flag) dataPayload.flag = flag;
 
-            const newResellerRef = push(ref(db, 'resellers'));
-
-            await set(newResellerRef, {
-                bgFrame: bg || '',
-                country: country,
-                flag: flag || '',
-                name: name,
-                uid: uid,
-                whatsapp: whatsapp,
-                dp: dp || 'https://via.placeholder.com/60'
+        if(editKey) {
+            // Update Mode
+            update(ref(db, 'resellers/' + editKey), dataPayload).then(() => {
+                msg.innerHTML = 'Update Successful!';
+                setTimeout(() => location.reload(), 1000);
             });
-
-            msg.innerHTML = '<i class="fas fa-check-circle"></i> Successfully Uploaded!';
-            
-            setTimeout(() => {
-                location.reload();
-            }, 1500);
-
-        } catch (error) {
-            console.error(error);
-            alert("Upload failed: " + error.message);
-            btn.disabled = false;
-            msg.style.display = 'none';
+        } else {
+            // New Upload Mode (Full data required)
+            if(!bg || !dp || !flag) {
+                alert("New reseller requires all images!");
+                btn.disabled = false; msg.style.display = 'none';
+                return;
+            }
+            dataPayload.bgFrame = bg;
+            dataPayload.dp = dp;
+            dataPayload.flag = flag;
+            push(ref(db, 'resellers'), dataPayload).then(() => {
+                msg.innerHTML = 'Uploaded Successfully!';
+                setTimeout(() => location.reload(), 1000);
+            });
         }
     };
 </script>
